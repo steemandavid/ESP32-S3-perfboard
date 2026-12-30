@@ -1,0 +1,5 @@
+Part Number,Quantity,Line Note,Manufacturer,Manufacturer Part Number,Description
+1022262,5,U$2 pin header,Harwin,M20-9992046,"Pin header (male), 2.54 mm, 1 row, 20 way, straight; cut to 17 pins"
+1793583,5,I2C+POWER pin strip,Phoenix Contact,PST 1.0/8-3.5 (1945151),"Pin strip, 3.5 mm, 8 way, vertical"
+,5,Plug for pin strip,Phoenix Contact,"PT 1,5/ 8-PH-3,5 (1984374)","Plug, 3.5 mm, 8 way, screw; no Farnell code confirmed; skip when reusing existing plugs"
+,5,U1 module,Espressif,ESP32-S3-WROOM-1-N16R8,"WiFi/BLE module, 16 MB flash, 8 MB PSRAM; bare module not found at Farnell, Mouser 356-ESP32S3WRM1N16R8"

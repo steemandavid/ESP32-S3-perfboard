@@ -11,6 +11,7 @@ Same outline, mounting holes, header and BOOT/EN pads as v4 and v5, so the exist
 - `kicad/`: KiCad 10 project and schematic PDF
 - `jlcpcb/esp32-s3-perfboard-v6_gerbers.zip`: order this one (the v5 zip is the old ESP32 version)
 - `jlcpcb/*_BOM.csv` and `*_CPL.csv`: parts list and placement file for JLCPCB assembly of the top side
+- `farnell/`: order list for the parts you solder yourself
 - `esphome/`: example configuration
 - `previews/`: PNG previews (3D, layout, schematic)
 
@@ -26,16 +27,25 @@ Same outline, mounting holes, header and BOOT/EN pads as v4 and v5, so the exist
 
 Deliberately unused: 35-37 (octal PSRAM), 0/3/45/46 (strapping), 19/20 (USB), 11-18 (ADC2, conflicts with WiFi).
 
+## Power
+
+Connect the supply to +VIN and GND of the 8-way connector. **6 V is recommended.**
+
+- 5 V works, but leaves hardly any margin for the 3.3 V regulator during WiFi peaks (about 355 mA).
+- 12 V works on paper, but the regulator then burns about 0.8 W at 100 mA (0.2 W at 6 V), right behind a module that is rated up to 65 °C ambient.
+- Never go above 15 V.
+
+`+VIN` on the 8-way connector is the raw input. `VIN+` on the 17-pin header (and the IN rail) comes after the fuse and the diode, so it is about 0.4 V lower.
+
 ## Flashing
 
-There is no USB connector. Flash once with a USB-to-serial adapter (3.3 V logic) on TxD, RxD and GND of the header, with the board powered. Hold the BOOT pad to GND while briefly pulling EN to GND. Later updates go over WiFi (OTA).
+There is no USB connector. Flash once with a USB-to-serial adapter (3.3 V logic) on TxD, RxD and GND of the header, with the board powered. Hold the BOOT pad to GND, briefly pull EN to GND, and keep holding BOOT for about 1 second after releasing EN: C6 makes EN rise slowly, and the chip only reads BOOT once EN is high. Later updates go over WiFi (OTA).
 
 The S3 logs to its USB pins by default, so set `hardware_uart: UART0` in ESPHome to log over the header (see the example).
 The example expects `wifi_ssid` and `wifi_password` in your own `secrets.yaml`.
 
 ## Notes
 
-- The N16R8 module is rated up to 65 °C ambient and the linear regulator sits right behind it. In a closed case, 5 V input is better than 12 V.
 - The board is cut away around the antenna on purpose, as Espressif advises.
 - The white box on the top side is for writing down the node address.
 
@@ -46,8 +56,8 @@ All SMD parts on the top side can be placed by JLCPCB with **Economic PCBA, top 
 Not in the BOM, solder these yourself:
 
 - ESP32-S3-WROOM-1-N16R8 (bottom side)
-- 1x17 header, 2.54 mm
-- 8-way screw terminal, 3.5 mm (e.g. DB125-3.5-8P)
+- 1x17 pin header (male), 2.54 mm: Farnell 1022262 (20 way, cut to 17)
+- 8-way pin strip, 3.5 mm, Phoenix PST 1.0/8-3.5: Farnell 1793583, with a matching plug such as Phoenix PT 1,5/ 8-PH-3,5
 - Solder jumper J1: close it to enable the I2C pull-ups
 
 Do not replace the AZ1117**CH2** with a generic 1117: the tab is GND on this variant, but the output on most others.
