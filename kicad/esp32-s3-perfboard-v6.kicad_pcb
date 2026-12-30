@@ -66373,7 +66373,7 @@
 		)
 	)
 	(gr_text "SDA=IO38  SCL=IO40  LED=IO4"
-		(at 172.3 119.13 0)
+		(at 178.245 90.14 0)
 		(layer "B.SilkS")
 		(uuid "118f8331-710b-4e0f-a467-db9d1329fe0f")
 		(effects
