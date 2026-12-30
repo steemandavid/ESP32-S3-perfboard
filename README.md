@@ -10,6 +10,7 @@ Same outline, mounting holes, header and BOOT/EN pads as v4 and v5, so the exist
 
 - `kicad/`: KiCad 10 project and schematic PDF
 - `jlcpcb/esp32-s3-perfboard-v6_gerbers.zip`: order this one (the v5 zip is the old ESP32 version)
+- `jlcpcb/*_BOM.csv` and `*_CPL.csv`: parts list and placement file for JLCPCB assembly of the top side
 - `esphome/`: example configuration
 - `previews/`: PNG previews (3D, layout, schematic)
 
@@ -37,3 +38,20 @@ The example expects `wifi_ssid` and `wifi_password` in your own `secrets.yaml`.
 - The N16R8 module is rated up to 65 °C ambient and the linear regulator sits right behind it. In a closed case, 5 V input is better than 12 V.
 - The board is cut away around the antenna on purpose, as Espressif advises.
 - The white box on the top side is for writing down the node address.
+
+## Assembly
+
+All SMD parts on the top side can be placed by JLCPCB with **Economic PCBA, top side only** (upload the v6 zip, BOM and CPL). Turn on "Confirm Parts Placement" and check the polarity of D1-D3, LED0, C2, C4, C5 and C6.
+
+Not in the BOM, solder these yourself:
+
+- ESP32-S3-WROOM-1-N16R8 (bottom side)
+- 1x17 header, 2.54 mm
+- 8-way screw terminal, 3.5 mm (e.g. DB125-3.5-8P)
+- Solder jumper J1: close it to enable the I2C pull-ups
+
+Do not replace the AZ1117**CH2** with a generic 1117: the tab is GND on this variant, but the output on most others.
+
+## License
+
+[MIT](LICENSE)
