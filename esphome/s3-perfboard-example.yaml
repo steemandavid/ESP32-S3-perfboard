@@ -1,0 +1,43 @@
+# ESP32-S3 perfboard v6 (ESP32-S3-WROOM-1-N16R8)
+esphome:
+  name: s3-perfboard
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+# Log over the header pins (TxD/RxD). Without this line the S3 logs to its USB pins, which are not connected.
+logger:
+  hardware_uart: UART0
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+ota:
+  - platform: esphome
+
+status_led:
+  pin: GPIO4
+
+i2c:
+  sda: GPIO38
+  scl: GPIO40
+
+# Header pins:
+#   analog + digital (ADC1, works with WiFi): GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10
+#   digital only:                             GPIO21 GPIO47 GPIO48 GPIO39
+sensor:
+  - platform: adc
+    pin: GPIO5
+    name: "Analog IO5"
+    attenuation: 12db
+    update_interval: 60s
