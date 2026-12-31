@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-31: v6 order prepared at JLCPCB
+
+- Order placed in the JLCPCB cart: **10 boards**, Economic PCBA, top side. Payment not confirmed at the time of writing.
+- BOM page checked: 13 of 13 lines matched with the right LCSC numbers, IC5 is the AZ1117**CH2**-3.3.
+- Placement preview checked against the PCB: all 18 parts are correct with the current CPL, no rotation needed.
+- Not checked: the PCB options and the final price in the cart.
+- `farnell/esp32-s3-perfboard-v6_Farnell_BOM.csv`: quantities raised from 5 to 10 boards.
+
+Correct orientation, top view with the prototyping area on the left (for the JLCPCB production preview):
+
+| Part | Orientation |
+|---|---|
+| D1, D3 | cathode left |
+| D2 | cathode right |
+| C2 | plus left |
+| C4, C5, C6 | plus up |
+| LED0 | anode up, cathode down |
+| IC5 | pin 1 top left, tab right |
+
+Open: approve the placement if JLCPCB asks for it, order the hand-soldered parts, first test on hardware.
+
 ## 2026-12-30: v6, redesign for ESP32-S3-WROOM-1-N16R8
 
 Goal: reorder the ESP32 perfboard node at JLCPCB, redrawn in KiCad 10 and adapted to the ESP32-S3.
@@ -29,7 +50,7 @@ Goal: reorder the ESP32 perfboard node at JLCPCB, redrawn in KiCad 10 and adapte
 ### 3. Ordering
 
 - JLCPCB: Economic PCBA, top side only. Files in `jlcpcb/`; the Gerber zip was regenerated after the fixes, BOM and CPL did not change.
-- Hand-soldered parts come from Farnell: `farnell/esp32-s3-perfboard-v6_Farnell_BOM.csv` (quantities for 5 boards). Male pin header and Phoenix PST pin strip with plug, as on v4.
+- Hand-soldered parts come from Farnell: `farnell/esp32-s3-perfboard-v6_Farnell_BOM.csv` (quantities for 5 boards at that time, 10 since 2026-12-31). Male pin header and Phoenix PST pin strip with plug, as on v4.
 - Supply: 6 V.
 
 ### 4. Notes for next time

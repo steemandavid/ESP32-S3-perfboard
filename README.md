@@ -11,7 +11,7 @@ Same outline, mounting holes, header and BOOT/EN pads as v4 and v5, so the exist
 - `kicad/`: KiCad 10 project and schematic PDF
 - `jlcpcb/esp32-s3-perfboard-v6_gerbers.zip`: order this one (the v5 zip is the old ESP32 version, with copper too close to the board edge: do not order it as is)
 - `jlcpcb/*_BOM.csv` and `*_CPL.csv`: parts list and placement file for JLCPCB assembly of the top side
-- `farnell/`: order list for the parts you solder yourself
+- `farnell/`: order list for the parts you solder yourself (quantities for 10 boards)
 - `esphome/`: example configuration
 - `previews/`: PNG previews (3D, layout, schematic)
 - `changelog.md`: what changed and why
@@ -52,7 +52,7 @@ The example expects `wifi_ssid` and `wifi_password` in your own `secrets.yaml`.
 
 ## Assembly
 
-All SMD parts on the top side can be placed by JLCPCB with **Economic PCBA, top side only** (upload the v6 zip, BOM and CPL). Turn on "Confirm Parts Placement" and check the polarity of D1-D3, LED0, C2, C4, C5 and C6, and the orientation of IC5.
+All SMD parts on the top side can be placed by JLCPCB with **Economic PCBA, top side only** (upload the v6 zip, BOM and CPL). Turn on "Confirm Parts Placement" and check the polarity of D1-D3, LED0, C2, C4, C5 and C6, and the orientation of IC5. The correct orientations are listed in `changelog.md` (2026-12-31); the current CPL needed no corrections.
 
 Not in the BOM, solder these yourself:
 
